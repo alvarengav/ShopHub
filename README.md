@@ -1,6 +1,24 @@
-# ShopHub Microservices Project
+# ShopHub
 
-This project consists of multiple microservices that communicate using RabbitMQ and are managed through Docker. Follow the steps below to set up and run the project.
+An order-management sample built with .NET 8, RabbitMQ and Docker Compose. It separates order handling, user registration and authentication, request routing, and notifications into services.
+
+## Project scope
+
+This repository is a sample of service-based application development. It is not presented as a production-ready system; the current limitations and next steps are listed below.
+
+## Service layout
+
+| Service | Responsibility |
+| --- | --- |
+| API Gateway | Routes requests and handles gateway authentication. |
+| Order Service | Handles orders. |
+| User Service | Handles registration and authentication. |
+| Notification Service | Consumes RabbitMQ events and logs order notifications. |
+| RabbitMQ | Carries messages between services. |
+
+Keeping these responsibilities separate makes the service boundaries explicit. RabbitMQ allows notification handling to be separated from the request that creates an order. Docker Compose brings the application services and broker together for local development.
+
+The notifications in this sample are console log messages, not an email delivery integration.
 
 ## Prerequisites
 
@@ -62,11 +80,3 @@ This project consists of multiple microservices that communicate using RabbitMQ 
 ## Viewing Notification Service Logs
 
 To see the notification service in action, messages are logged to the console with information about the order ID and the user ID when a new order is created. You can view these messages by:
-
-- Opening Docker Desktop.
-- Navigating to the `notificationservice` logs to see the messages.
-
-## Things to Improve
-
-- **Validations:** Add necessary validations to ensure data integrity.
-- **Centralized Authentication Service:** Configure an independent service for authentication to avoid adding the `SecretKey` to multiple projects and installing the same JWT dependencies across multiple microservices.
